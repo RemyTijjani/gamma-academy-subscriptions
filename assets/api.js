@@ -23,6 +23,8 @@
     register: (data) => request("/auth/register", { method: "POST", body: data }),
     login: (data) => request("/auth/login", { method: "POST", body: data }),
     me: () => request("/auth/me"),
+    overview: () => request("/student/overview"),
+    createEnrollment: (data) => request("/enrollments", { method: "POST", body: data }),
     logout: () => request("/auth/logout", { method: "POST", body: {} })
   });
 })();
