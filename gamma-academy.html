@@ -1,1 +1,196 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="index.html"><title>Gamma Academy</title></head><body><p>Taking you to the Gamma Academy home page. <a href="index.html">Continue</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070312">
+<meta name="description" content="Explore Gamma Academy's three practical AI learning tracks and their month-by-month curriculum.">
+<title>AI Learning Tracks | Gamma Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.track-section{width:min(1180px,100%);margin:0 auto 78px;padding:0 24px}
+.track-section .section-heading{margin-bottom:34px}
+.track-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.track-card{--accent:#7c3aed;--accent-soft:#ede9fe;display:flex;flex-direction:column;min-width:0;padding:12px;border:1px solid #ffffff22;border-radius:19px;background:#fff;color:#171522;box-shadow:0 24px 60px #0007;transition:border-color .25s,box-shadow .25s,transform .25s}
+.track-card[data-month="2"]{--accent:#0891b2;--accent-soft:#cffafe}
+.track-card[data-month="3"]{--accent:#d97706;--accent-soft:#fef3c7}
+.track-card.flagship{border:1px solid #a78bfa;background:radial-gradient(circle at 50% 100%,#6d28d975,transparent 55%),linear-gradient(#1b103f,#0b071a);color:#fff;box-shadow:0 28px 70px #4c1d958c}
+.track-card-top{padding:25px 17px 20px;border-radius:13px;background:#f1eff7;text-align:center;transition:background .25s}
+.track-card[data-month="2"] .track-card-top{background:#cffafe}
+.track-card[data-month="3"] .track-card-top{background:#fef3c7}
+.flagship .track-card-top{background:linear-gradient(#2e1875,#24155c)}
+.track-kicker{font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#625b75}
+.flagship .track-kicker{color:#d8ccff}
+.track-name{margin:10px 0 0;font-size:1.13rem;font-weight:900;line-height:1.3}
+.track-price{margin:15px 0 3px;font-size:2.55rem;font-weight:900;letter-spacing:-.055em;color:var(--accent);transition:color .25s}
+.flagship .track-price{color:#c4b5fd}
+.track-price small{font-size:.78rem;color:#777184;letter-spacing:0;font-weight:650}
+.flagship .track-price small{color:#c4bce0}
+.track-month-label{font-size:.76rem;color:#706a7e}
+.flagship .track-month-label{color:#d5cdeb}
+.month-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:18px 0 0;padding:5px;border-radius:999px;background:#e9e6f0}
+.month-switch button{padding:9px 4px;border:0;border-radius:999px;background:transparent;color:#5c5668;font:800 .72rem Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.month-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 13px color-mix(in srgb,var(--accent),transparent 60%)}
+.flagship .month-switch{background:#ffffff16}
+.flagship .month-switch button{color:#ddd6ee}
+.flagship .month-switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.track-features{flex:1;padding:21px 15px 15px}
+.track-features h3{margin:0 0 13px;font-size:.92rem}
+.track-features ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.track-features li{position:relative;padding-left:24px;color:#5f5a6c;font-size:.82rem;line-height:1.5}
+.track-features li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:900}
+.flagship .track-features li{color:#e3ddef}
+.flagship .track-features h3{color:#fff}
+.track-cta{display:block;margin:0 14px 14px;padding:14px;border-radius:999px;background:var(--accent);color:#fff;text-align:center;text-decoration:none;font-size:.75rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;transition:filter .2s,transform .2s}
+.track-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.flagship .track-cta{background:linear-gradient(90deg,#6d28d9,#4f46e5)}
+.syllabus-wrap{width:min(1080px,100%);margin:0 auto 80px;padding:0 24px;scroll-margin-top:25px}
+.syllabus-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px 0 28px}
+.syllabus-tabs button{padding:12px 17px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff0c;color:#ddd8eb;font:800 .76rem Inter,sans-serif;cursor:pointer}
+.syllabus-tabs button[aria-selected="true"]{border-color:#a78bfa;background:linear-gradient(90deg,#5b21b6,#6366f1);color:#fff}
+.syllabus-panel{animation:panel-in .25s ease}
+@keyframes panel-in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.syllabus-month{margin:0 0 25px;padding:23px;border:1px solid #ffffff1d;border-radius:18px;background:#ffffff09}
+.syllabus-month h3{margin:0 0 17px;font-size:1.06rem}
+.syllabus-classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.syllabus-class{padding:17px;border:1px solid #ffffff13;border-radius:13px;background:#ffffff08}
+.syllabus-class .class-no{color:#c4b5fd;font-size:.68rem;font-weight:900;letter-spacing:.1em}
+.syllabus-class h4{margin:8px 0 6px;font-size:.9rem}
+.syllabus-class p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.65}
+@media(max-width:920px){.track-card-grid{grid-template-columns:1fr;max-width:520px;margin:auto}.track-card.flagship{order:-1}}
+@media(max-width:600px){.syllabus-classes{grid-template-columns:1fr}.track-section,.syllabus-wrap{padding-left:17px;padding-right:17px}.syllabus-month{padding:17px}.syllabus-tabs{gap:7px}.syllabus-tabs button{padding:10px 12px;font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){.track-card,.track-card-top,.month-switch button,.track-cta,.syllabus-panel{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="index.html">Gamma Academy</a><nav class="nav-pill" aria-label="Main navigation"><a href="tracks.html">Tracks</a><a href="#syllabus" aria-current="page">Syllabus</a><a href="enroll.html">Enroll</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a class="login-link" href="index.html#student-login">Log In</a><a class="signup-link" href="enroll.html">Enroll Now</a></div></header>
+<main>
+<section class="page-intro"><div class="eyebrow">Practical AI skills · Live online learning</div><h1>Choose your AI track</h1><p>Build practical skills through guided classes, hands-on projects, and a clear month-by-month curriculum. Select 1, 2, or 3 months inside each track to see the matching price and learning outcomes.</p></section>
+<section class="track-section" aria-label="AI learning tracks">
+<div class="track-card-grid">
+<article class="track-card" data-track="video" data-month="1">
+<div class="track-card-top"><div class="track-kicker">Starter Track</div><h2 class="track-name">AI Video &amp; Content</h2><div class="track-price" data-price>$45 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Video &amp; Content duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
+<div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>Prompt engineering &amp; scriptwriting</li><li>CapCut &amp; Descript video editing</li><li>Auto-clipping &amp; repurposing</li><li>Thumbnail design &amp; 3-video portfolio</li></ul></div>
+<a class="track-cta" data-checkout href="#checkout-video-1m">Continue with 1M</a></article>
+<article class="track-card flagship" data-track="automation" data-month="1">
+<div class="track-card-top"><div class="track-kicker">Most Popular · Flagship</div><h2 class="track-name">AI Automation</h2><div class="track-price" data-price>$110 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Automation duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
+<div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>Automation mapping (triggers &amp; actions)</li><li>Zapier &amp; Make core workflows</li><li>Adding AI to summarize &amp; draft</li><li>Error handling &amp; live workflow build</li></ul></div>
+<a class="track-cta" data-checkout href="#checkout-automation-1m">Continue with 1M</a></article>
+<article class="track-card" data-track="web" data-month="1">
+<div class="track-card-top"><div class="track-kicker">Full Access</div><h2 class="track-name">AI Web &amp; Virtual Skills</h2><div class="track-price" data-price>$150 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Web &amp; Virtual Skills duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
+<div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>High-converting landing page design</li><li>AI-assisted site building &amp; styling</li><li>Domains, forms &amp; live deployment</li><li>Digital product &amp; checkout setup</li></ul></div>
+<a class="track-cta" data-checkout href="#checkout-web-1m">Continue with 1M</a></article>
+</div>
+</section>
+<section class="syllabus-wrap" id="syllabus">
+<div class="section-heading"><div class="eyebrow">Explore the curriculum</div><h2>Three tracks. A clear learning path.</h2><p>Choose a tab to view all three months and the four classes in each month.</p></div>
+<div class="syllabus-tabs" role="tablist" aria-label="Syllabus tracks"><button type="button" id="tab-video" role="tab" aria-selected="true" aria-controls="panel-video">AI Video &amp; Content</button><button type="button" id="tab-automation" role="tab" aria-selected="false" aria-controls="panel-automation" tabindex="-1">AI Automation</button><button type="button" id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" tabindex="-1">AI Web &amp; Virtual Skills</button></div>
+<div class="syllabus-panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video">
+<div class="syllabus-month"><h3>Month 1 — Foundations &amp; Short-Form Editing</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 01</span><h4>AI Literacy &amp; Prompt Engineering</h4><p>Role and context prompting, scriptwriting frameworks, hook generation, and clean audio/voiceover setup.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 02</span><h4>Short-Form Video Editing</h4><p>Fast cuts, auto-captions, pacing, and text-based editing using CapCut and Descript.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 03</span><h4>Auto-Clipping &amp; Repurposing</h4><p>Turn long-form podcasts, interviews, and webinars into vertical clips with AI tools.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 04</span><h4>Thumbnails, Branding &amp; Mini-Project</h4><p>Create high-performing thumbnails, consistent visual branding, and a first three-video portfolio.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 2 — Generative Media &amp; Faceless Channels</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 05</span><h4>Generative B-Roll &amp; Visuals</h4><p>Create custom cinematic b-roll, product scenes, and motion graphics with AI video generators.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 06</span><h4>Voiceovers, Lip-Sync &amp; AI Avatars</h4><p>Ethical voice cloning, multilingual dubbing, and presenter-style avatar videos.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 07</span><h4>Sound Design &amp; Storytelling</h4><p>Background music selection, SFX layering, retention curves, and visual storytelling structures.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 08</span><h4>Content Calendar &amp; Batch Production</h4><p>Build a 30-day content system and batch-produce a full week of videos in one afternoon.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 3 — Client Delivery &amp; Production Systems</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 09</span><h4>Brand Video Kits &amp; Ad Creatives</h4><p>Produce product explainers, UGC-style scripts, and social ads for small businesses.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 10</span><h4>Feedback, Revisions &amp; File Handoff</h4><p>Set up Drive/Notion delivery folders, revision limits, and client approval workflows.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 11</span><h4>Packaging Your Service &amp; Portfolio</h4><p>Build a portfolio page, price monthly retainers, and pitch creators and brands.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 12</span><h4>Final Capstone &amp; Live Review</h4><p>Present a client-ready content package, receive live feedback, and complete certificate sign-off.</p></div></div></div>
+</div>
+<div class="syllabus-panel" id="panel-automation" role="tabpanel" aria-labelledby="tab-automation" hidden>
+<div class="syllabus-month"><h3>Month 1 — No-Code Foundations &amp; First Workflows</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 01</span><h4>Automation Mindset &amp; Mapping</h4><p>Break repetitive tasks into triggers, actions, filters, and routers.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 02</span><h4>Connecting Core Apps (Zapier &amp; Make)</h4><p>Build live automations across Google Sheets, Gmail, WhatsApp/Telegram alerts, and forms.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 03</span><h4>Adding AI to Workflows</h4><p>Use AI to summarize emails, draft replies, categorize leads, and format data.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 04</span><h4>Error Handling &amp; First Live Build</h4><p>Debug failed runs, configure fallback notifications, and deploy a personal workflow.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 2 — AI Assistants, Agents &amp; Content Pipelines</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 05</span><h4>Custom Knowledge-Base Chatbots</h4><p>Create FAQ and customer-support assistants grounded in business PDFs, documents, and links.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 06</span><h4>Automated Content &amp; Social Pipelines</h4><p>Turn blog posts, notes, and RSS feeds into scheduled social drafts and visual briefs.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 07</span><h4>Lead Capture &amp; CRM Automation</h4><p>Send form submissions into organized trackers with instant follow-ups and tagging.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 08</span><h4>Webhooks, JSON &amp; Data Formatting</h4><p>Work with webhooks, simple API keys, and structured data without heavy coding.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 3 — Business Systems, Deployment &amp; Capstone</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 09</span><h4>Multi-Step Operations Systems</h4><p>Automate onboarding, invoice confirmations, calendar bookings, and team alerts.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 10</span><h4>Security, Privacy &amp; Reliability</h4><p>Protect API keys, use rate limits and human approvals, and respect client data privacy.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 11</span><h4>Scoping &amp; Delivering for Clients</h4><p>Run discovery audits, create workflow diagrams, and prepare clean handovers.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 12</span><h4>Live Capstone Demo &amp; Q&amp;A</h4><p>Demonstrate a multi-step AI automation, troubleshoot live, and complete cohort review.</p></div></div></div>
+</div>
+<div class="syllabus-panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
+<div class="syllabus-month"><h3>Month 1 — AI Web Building &amp; Digital Foundations</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 01</span><h4>High-Converting Page Structure</h4><p>Plan headlines, proof, offer clarity, mobile responsiveness, and calls to action.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 02</span><h4>AI-Assisted Site Building</h4><p>Draft, style, and customize responsive landing pages with AI builders and HTML/CSS prompts.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 03</span><h4>Domains, Forms &amp; Live Deployment</h4><p>Set up contact/order forms, basic SEO metadata, WhatsApp buttons, and deployment.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 04</span><h4>Digital Product Setup</h4><p>Package templates, guides, checklists, virtual cohorts, checkout links, and delivery emails.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 2 — Content Systems, Operations &amp; Portfolios</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 05</span><h4>Copywriting &amp; Brand Messaging with AI</h4><p>Turn product notes into landing-page copy, FAQs, and email sequences.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 06</span><h4>Virtual Workspace &amp; Client Systems</h4><p>Build Notion/Google Workspace hubs, onboarding forms, trackers, and SOPs.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 07</span><h4>Analytics &amp; Conversion Basics</h4><p>Understand traffic metrics, drop-off points, mobile load speed, and page clarity.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 08</span><h4>Portfolio &amp; Case Study Build</h4><p>Publish two or three live demo sites/projects with before-and-after breakdowns.</p></div></div></div>
+<div class="syllabus-month"><h3>Month 3 — Client Delivery, Remote Work &amp; 1-on-1 Mastery</h3><div class="syllabus-classes">
+<div class="syllabus-class"><span class="class-no">CLASS 09</span><h4>Proposals, Pricing &amp; Scope Control</h4><p>Prepare service proposals, milestone deliverables, and clear scope boundaries.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 10</span><h4>Client Communication &amp; Remote Workflows</h4><p>Manage kickoff calls, async video updates, and project handoffs.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 11</span><h4>Digital Launch Checklist</h4><p>Run pre-launch QA for links, mobile layouts, checkout, confirmations, and support email.</p></div>
+<div class="syllabus-class"><span class="class-no">CLASS 12</span><h4>1-on-1 Review Call &amp; Certification</h4><p>Get an individual review of a live website/product, a feedback roadmap, and Certificate of Completion.</p></div></div></div>
+</div>
+</section>
+<section class="section"><div class="callout"><strong>Ready to begin?</strong><br>Choose your track and duration, then continue to enrollment.</div><div class="hero-actions"><a class="button-primary" href="enroll.html">Go to enrollment</a><a class="button-secondary" href="#syllabus">Review syllabus</a></div></section>
+</main>
+<footer><div class="footer-brand">Gamma Academy</div><div class="footer-desc">Private online learning. Clear subscription periods. Manual renewals.</div><div class="footer-meta">© <span data-year></span> Gamma Academy. All rights reserved.</div></footer>
+<script>
+document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+const trackData={
+video:{prices:{1:45,2:85,3:120},features:{
+1:["Prompt engineering & scriptwriting","CapCut & Descript video editing","Auto-clipping & repurposing","Thumbnail design & 3-video portfolio"],
+2:["Everything in 1M + Generative AI b-roll & visuals","Voiceovers, lip-sync & AI avatars","Sound design & retention storytelling","30-day batch content system"],
+3:["Everything in 2M + Brand video kits & ad creatives","Client revision & handoff workflows","Retainer pricing & portfolio page","Final capstone review & certificate"]}},
+automation:{prices:{1:110,2:200,3:280},features:{
+1:["Automation mapping (triggers & actions)","Zapier & Make core workflows","Adding AI to summarize & draft","Error handling & live workflow build"],
+2:["Everything in 1M + Custom knowledge-base AI chatbots","Automated content & social pipelines","Lead capture & CRM sync","Webhooks, JSON & API basics"],
+3:["Everything in 2M + End-to-end business ops systems","API security, privacy & approvals","Scoping & auditing client workflows","Live capstone demo & certificate"]}},
+web:{prices:{1:150,2:270,3:380},features:{
+1:["High-converting landing page design","AI-assisted site building & styling","Domains, forms & live deployment","Digital product & checkout setup"],
+2:["Everything in 1M + AI copywriting & brand messaging","Notion & Workspace client hubs","Basic traffic & conversion analytics","2–3 live demo portfolio sites"],
+3:["Everything in 2M + Proposals, pricing & scope control","Client communication & remote workflows","Full pre-launch QA checklist","1-on-1 review call & certificate"]}}
+};
+document.querySelectorAll(".track-card").forEach(card=>{
+ const track=card.dataset.track;
+ const price=card.querySelector("[data-price]");
+ const label=card.querySelector("[data-month-label]");
+ const heading=card.querySelector("[data-feature-heading]");
+ const list=card.querySelector("[data-features]");
+ const link=card.querySelector("[data-checkout]");
+ const buttons=[...card.querySelectorAll("[data-month-choice]")];
+ function selectMonth(month){
+  card.dataset.month=String(month);
+  price.innerHTML="$"+trackData[track].prices[month]+' <small>USD</small>';
+  label.textContent=month+" month"+(month===1?"":"s")+" access";
+  heading.textContent="Month "+month+" includes";
+  list.replaceChildren(...trackData[track].features[month].map(item=>{const li=document.createElement("li");li.textContent=item;return li;}));
+  link.href="#checkout-"+track+"-"+month+"m";
+  link.textContent="Continue with "+month+"M";
+  buttons.forEach(btn=>{const active=Number(btn.dataset.monthChoice)===month;btn.setAttribute("aria-pressed",String(active));});
+ }
+ buttons.forEach(btn=>btn.addEventListener("click",()=>selectMonth(Number(btn.dataset.monthChoice))));
+ selectMonth(1);
+});
+const tabButtons=[...document.querySelectorAll(".syllabus-tabs [role=tab]")];
+const panels=[...document.querySelectorAll(".syllabus-panel[role=tabpanel]")];
+function activateTab(button){
+ tabButtons.forEach(tab=>{const active=tab===button;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});
+ panels.forEach(panel=>panel.hidden=panel.id!==button.getAttribute("aria-controls"));
+}
+tabButtons.forEach((button,index)=>{
+ button.addEventListener("click",()=>activateTab(button));
+ button.addEventListener("keydown",event=>{
+  if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft")return;
+  event.preventDefault();
+  const next=(index+(event.key==="ArrowRight"?1:-1)+tabButtons.length)%tabButtons.length;
+  tabButtons[next].focus();activateTab(tabButtons[next]);
+ });
+});
+</script>
+</body></html>
