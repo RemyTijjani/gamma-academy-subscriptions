@@ -34,15 +34,15 @@
 .flagship .month-switch{background:#ffffff16}
 .flagship .month-switch button{color:#ddd6ee}
 .flagship .month-switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.track-addons{margin:0 14px 16px;padding:14px;border:1px solid #7c3aed35;border-radius:13px;background:#f7f5fc;color:#211b31}
+.track-addons{margin:0 14px 16px;padding:14px;border:1px solid #7c3aed35;border-radius:13px;background:#f1eff7;color:#171522}
 .track-addons h3{margin:0 0 10px;font-size:.82rem}
-.addon-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #211b3112;font-size:.8rem;font-weight:650}
+.addon-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #17152216;font-size:.8rem;font-weight:650}
 .addon-option span{display:flex;align-items:center;gap:9px}
 .addon-option input{width:17px;height:17px;accent-color:#7c3aed}
 .addon-option strong{white-space:nowrap}
-.addon-total{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:11px;border-top:1px solid #211b3126;font-size:.85rem;font-weight:850}
+.addon-total{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:11px;border-top:1px solid #17152222;font-size:.85rem;font-weight:850}
 .addon-total output{font-size:1.12rem;color:#6d28d9}
-.addon-cap{margin:7px 0 0;color:#6d6578;font-size:.68rem;line-height:1.45}
+.addon-cap{margin:7px 0 0;color:#706a7e;font-size:.68rem;line-height:1.45}
 .track-features{flex:1;padding:21px 15px 15px}
 .track-features h3{margin:0 0 13px;font-size:.92rem}
 .track-features ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -84,10 +84,10 @@
 <h3>Optional learning support</h3>
 <label class="addon-option"><span><input type="checkbox" data-addon="private-qa" value="10"> Private Q&amp;A</span><strong>+$10</strong></label>
 <label class="addon-option"><span><input type="checkbox" data-addon="weekly-reviews" value="15"> Weekly Reviews</span><strong>+$15</strong></label>
-<div class="addon-total"><span>Total</span><output data-addon-total aria-live="polite">$100</output></div>
-<p class="addon-cap">Base price plus selected support. Maximum payable amount: $150.</p>
+<div class="addon-total"><span>Total</span><output data-addon-total aria-live="polite">$45</output></div>
+<p class="addon-cap">Optional extras are added to the selected track price.</p>
 </div>
-<a class="track-cta" data-checkout href="#checkout-video-1m">Continue — $100</a></article>
+<a class="track-cta" data-checkout href="#checkout-video-1m">Continue — $45</a></article>
 <article class="track-card flagship" data-track="automation" data-month="1">
 <div class="track-card-top"><div class="track-kicker">Most Popular · Flagship</div><h2 class="track-name">AI Automation</h2><div class="track-price" data-price>$110 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Automation duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
 <div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>Automation mapping (triggers &amp; actions)</li><li>Zapier &amp; Make core workflows</li><li>Adding AI to summarize &amp; draft</li><li>Error handling &amp; live workflow build</li></ul></div>
@@ -159,7 +159,7 @@
 <script>
 document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
 const trackData={
-video:{prices:{1:100,2:85,3:120},features:{
+video:{prices:{1:45,2:85,3:120},features:{
 1:["Prompt engineering & scriptwriting","CapCut & Descript video editing","Auto-clipping & repurposing","Thumbnail design & 3-video portfolio"],
 2:["Everything in 1M + Generative AI b-roll & visuals","Voiceovers, lip-sync & AI avatars","Sound design & retention storytelling","30-day batch content system"],
 3:["Everything in 2M + Brand video kits & ad creatives","Client revision & handoff workflows","Retainer pricing & portfolio page","Final capstone review & certificate"]}},
@@ -188,14 +188,11 @@ document.querySelectorAll(".track-card").forEach(card=>{
   const base=trackData.video.prices[selectedMonth];
   const selected=addonInputs.filter(input=>input.checked);
   const extras=selected.reduce((sum,input)=>sum+Number(input.value),0);
-  const total=Math.min(150,base+extras);
+  const total=base+extras;
   if(addonTotal)addonTotal.textContent="$"+total;
   price.innerHTML="$"+base+' <small>base USD</small>';
   link.textContent="Continue — $"+total;
-  addonInputs.forEach(input=>{
-   const otherExtras=addonInputs.filter(other=>other!==input&&other.checked).reduce((sum,other)=>sum+Number(other.value),0);
-   input.disabled=!input.checked&&base+otherExtras+Number(input.value)>150;
-  });
+  addonInputs.forEach(input=>input.disabled=false);
  }
  function selectMonth(month){
   selectedMonth=month;
