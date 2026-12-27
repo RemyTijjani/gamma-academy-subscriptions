@@ -91,10 +91,26 @@
 <article class="track-card flagship" data-track="automation" data-month="1">
 <div class="track-card-top"><div class="track-kicker">Most Popular · Flagship</div><h2 class="track-name">AI Automation</h2><div class="track-price" data-price>$110 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Automation duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
 <div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>Automation mapping (triggers &amp; actions)</li><li>Zapier &amp; Make core workflows</li><li>Adding AI to summarize &amp; draft</li><li>Error handling &amp; live workflow build</li></ul></div>
+<div class="track-addons" aria-label="Optional learning support add-ons">
+<h3>Optional learning support</h3>
+<label class="addon-option"><span><input type="checkbox" data-addon="private-qa" value="10"> Private Q&amp;A</span><strong>+$10</strong></label>
+<label class="addon-option"><span><input type="checkbox" data-addon="weekly-reviews" value="15"> Weekly Reviews</span><strong>+$15</strong></label>
+<div class="addon-total"><span>Total</span><output data-addon-total aria-live="polite">$110</output></div>
+<p class="addon-cap">Optional extras are added to the selected track price.</p>
+</div>
+
 <a class="track-cta" data-checkout href="#checkout-automation-1m">Continue with 1M</a></article>
 <article class="track-card" data-track="web" data-month="1">
 <div class="track-card-top"><div class="track-kicker">Full Access</div><h2 class="track-name">AI Web &amp; Virtual Skills</h2><div class="track-price" data-price>$150 <small>USD</small></div><div class="track-month-label" data-month-label>1 month access</div><div class="month-switch" role="group" aria-label="AI Web &amp; Virtual Skills duration"><button type="button" data-month-choice="1" aria-pressed="true">1M</button><button type="button" data-month-choice="2" aria-pressed="false">2M</button><button type="button" data-month-choice="3" aria-pressed="false">3M</button></div></div>
 <div class="track-features"><h3 data-feature-heading>Month 1 includes</h3><ul data-features><li>High-converting landing page design</li><li>AI-assisted site building &amp; styling</li><li>Domains, forms &amp; live deployment</li><li>Digital product &amp; checkout setup</li></ul></div>
+<div class="track-addons" aria-label="Optional learning support add-ons">
+<h3>Optional learning support</h3>
+<label class="addon-option"><span><input type="checkbox" data-addon="private-qa" value="10"> Private Q&amp;A</span><strong>+$10</strong></label>
+<label class="addon-option"><span><input type="checkbox" data-addon="weekly-reviews" value="15"> Weekly Reviews</span><strong>+$15</strong></label>
+<div class="addon-total"><span>Total</span><output data-addon-total aria-live="polite">$150</output></div>
+<p class="addon-cap">Optional extras are added to the selected track price.</p>
+</div>
+
 <a class="track-cta" data-checkout href="#checkout-web-1m">Continue with 1M</a></article>
 </div>
 </section>
@@ -180,19 +196,16 @@ document.querySelectorAll(".track-card").forEach(card=>{
  const list=card.querySelector("[data-features]");
  const link=card.querySelector("[data-checkout]");
  const buttons=[...card.querySelectorAll("[data-month-choice]")];
- const addonInputs=track==="video"?[...card.querySelectorAll("[data-addon]")]:[];
+ const addonInputs=[...card.querySelectorAll("[data-addon]")];
  const addonTotal=card.querySelector("[data-addon-total]");
  let selectedMonth=1;
  function updateVideoTotal(){
-  if(track!=="video")return;
-  const base=trackData.video.prices[selectedMonth];
-  const selected=addonInputs.filter(input=>input.checked);
-  const extras=selected.reduce((sum,input)=>sum+Number(input.value),0);
+  const base=trackData[track].prices[selectedMonth];
+  const extras=addonInputs.filter(input=>input.checked).reduce((sum,input)=>sum+Number(input.value),0);
   const total=base+extras;
   if(addonTotal)addonTotal.textContent="$"+total;
   price.innerHTML="$"+base+' <small>base USD</small>';
   link.textContent="Continue — $"+total;
-  addonInputs.forEach(input=>input.disabled=false);
  }
  function selectMonth(month){
   selectedMonth=month;
@@ -202,9 +215,9 @@ document.querySelectorAll(".track-card").forEach(card=>{
   heading.textContent="Month "+month+" includes";
   list.replaceChildren(...trackData[track].features[month].map(item=>{const li=document.createElement("li");li.textContent=item;return li;}));
   link.href="#checkout-"+track+"-"+month+"m";
-  link.textContent=track==="video"?"Continue — $"+trackData.video.prices[month]:"Continue with "+month+"M";
+  link.textContent="Continue with "+month+"M";
   buttons.forEach(btn=>{const active=Number(btn.dataset.monthChoice)===month;btn.setAttribute("aria-pressed",String(active));});
-  if(track==="video")updateVideoTotal();
+  updateVideoTotal();
  }
  addonInputs.forEach(input=>input.addEventListener("change",updateVideoTotal));
  buttons.forEach(btn=>btn.addEventListener("click",()=>selectMonth(Number(btn.dataset.monthChoice))));
