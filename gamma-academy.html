@@ -72,7 +72,7 @@
 </style>
 </head>
 <body>
-<header class="site-header"><a class="logo" href="index.html">Gamma Academy</a><nav class="nav-pill" aria-label="Main navigation"><a href="tracks.html">Tracks</a><a href="#syllabus" aria-current="page">Syllabus</a><a href="enroll.html">Enroll</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><a class="login-link" href="index.html#student-login">Log In</a><a class="signup-link" href="enroll.html">Enroll Now</a></div></header>
+<header class="site-header"><a class="logo" href="index.html">Gamma Academy</a><nav class="nav-pill" aria-label="Main navigation"><a href="tracks.html">Tracks</a><a href="#syllabus" aria-current="page">Syllabus</a><a href="enroll.html">Enroll</a><a href="faq.html">FAQ</a></nav><div class="nav-actions"><span class="login-link" aria-label="Student portal will be available in Stage 2">Student portal · Stage 2</span><a class="signup-link" href="enroll.html">Enroll Now</a></div></header>
 <main>
 <section class="page-intro"><div class="eyebrow">Practical AI skills · Live online learning</div><h1>Choose your AI track</h1><p>Build practical skills through guided classes, hands-on projects, and a clear month-by-month curriculum. Select 1, 2, or 3 months inside each track to see the matching price and learning outcomes.</p></section>
 <section class="track-section" aria-label="AI learning tracks">
@@ -201,10 +201,14 @@ document.querySelectorAll(".track-card").forEach(card=>{
  let selectedMonth=1;
  function updateVideoTotal(){
   const base=trackData[track].prices[selectedMonth];
-  const extras=addonInputs.filter(input=>input.checked).reduce((sum,input)=>sum+Number(input.value),0);
+  const selected=addonInputs.filter(input=>input.checked);
+  const extras=selected.reduce((sum,input)=>sum+Number(input.value),0);
   const total=base+extras;
   if(addonTotal)addonTotal.textContent="$"+total;
-  price.innerHTML="$"+base+' <small>base USD</small>';
+  price.innerHTML="$"+base+' <small>USD</small>';
+  const params=new URLSearchParams({track:track,months:String(selectedMonth)});
+  selected.forEach(input=>params.append("addon",input.dataset.addon));
+  link.href="enroll.html?"+params.toString();
   link.textContent="Continue — $"+total;
  }
  function selectMonth(month){
@@ -214,7 +218,7 @@ document.querySelectorAll(".track-card").forEach(card=>{
   label.textContent=month+" month"+(month===1?"":"s")+" access";
   heading.textContent="Month "+month+" includes";
   list.replaceChildren(...trackData[track].features[month].map(item=>{const li=document.createElement("li");li.textContent=item;return li;}));
-  link.href="#checkout-"+track+"-"+month+"m";
+  link.href="enroll.html?track="+encodeURIComponent(track)+"&months="+month;
   link.textContent="Continue with "+month+"M";
   buttons.forEach(btn=>{const active=Number(btn.dataset.monthChoice)===month;btn.setAttribute("aria-pressed",String(active));});
   updateVideoTotal();
