@@ -1,26 +1,28 @@
 # Gamma Academy Subscriptions
 
-Frontend foundation for the Gamma Academy private-class subscription platform.
+Frontend foundation for the Gamma Academy AI learning platform.
 
-## Stage 1
-- Responsive landing and pricing page based on the supplied Gamma Academy visual reference.
-- Dark purple background, Inter typography, gradient accents, and responsive pricing cards.
-- Displays the confirmed USD subscription prices:
-  - 1 month — $100.99
-  - 2 months — $200.99
-  - 3 months — $400.99
-- Explains manual renewal and fixed-period access.
-- Pricing buttons provide a clear preview notice; they do not collect payment.
+## Stage 1 — Frontend
+- Responsive landing page, track overview, full syllabus, enrollment, and FAQ pages.
+- Consistent dark-purple visual system, typography, navigation, and footer.
+- Three confirmed tracks and all subscription prices:
+  - AI Video & Content: $45 / $85 / $120 (1 / 2 / 3 months)
+  - AI Automation: $110 / $200 / $280
+  - AI Web & Virtual Skills: $150 / $270 / $380
+- Optional learning support add-ons on all three track cards and the enrollment page:
+  - Private Q&A: +$10
+  - Weekly Reviews: +$15
+- Track, duration, and selected add-ons carry from the interactive track page into the enrollment summary.
+- Enrollment summary recalculates totals as the student changes their choices.
+- Manual renewal is clearly explained; no automatic recurring billing is represented.
+- Checkout is intentionally not active until Stage 2.
 
-## Not implemented yet
-- Individual selectable class features and configurable add-on prices (Stage 2).
-- Student accounts and dashboard.
-- Admin dashboard.
-- Backend/API integration.
-- Paystack or CoinRemitter checkout and webhook verification.
-- Telegram bot invitations, expiry checks, and group removal.
+## Stage 2 — Backend and integrations
+- Secure student accounts and student dashboard.
+- Admin dashboard and configurable track/add-on pricing.
+- Payment provider integration, server-side payment verification, and webhook handling.
+- Enrollment records, subscription expiry, and manual renewal workflow.
+- Private Telegram group invitation and expiry-based access management.
 
-## Run locally
-Open `index.html` in a browser, or serve the repository with any static file server.
-
-No secrets or payment credentials belong in this frontend.
+## Local preview
+Open `index.html` in a browser or use a static file server. No payment credentials or secrets belong in frontend files.
