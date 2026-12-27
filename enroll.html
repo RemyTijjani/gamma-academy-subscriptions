@@ -28,7 +28,7 @@
 .summary-row.total strong{color:#c4b5fd;font-size:1.35rem}
 .stage-note{margin-top:18px;padding:15px;border-radius:12px;background:#f59e0b16;border:1px solid #f59e0b45;color:#f6dfb5;font-size:.82rem;line-height:1.65}
 .enroll-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
-.enroll-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:12px 19px;border-radius:999px;text-decoration:none;font-size:.78rem;font-weight:850}
+.enroll-actions a,.enroll-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:12px 19px;border-radius:999px;text-decoration:none;font-size:.78rem;font-weight:850;cursor:pointer}.enroll-actions button{border:0}.enroll-actions button:disabled{opacity:.65;cursor:wait}
 .enroll-primary{background:linear-gradient(90deg,#5b21b6,#6366f1);color:#fff}
 .enroll-secondary{border:1px solid #ffffff35;color:#fff}
 @media(max-width:620px){.enroll-grid{grid-template-columns:1fr}.enroll-panel{padding:18px}.duration-options label{font-size:.72rem}}
@@ -57,12 +57,14 @@
 <div class="summary-row"><span>Weekly Reviews</span><strong id="summary-reviews">Not selected</strong></div>
 <div class="summary-row total"><span>Total</span><strong id="summary-total">$45</strong></div>
 </div>
-<div class="stage-note"><strong>Checkout is the next stage.</strong> Your selection is ready, but payment collection, payment verification, student accounts, and Telegram access will be connected in Stage 2. No payment is taken on this page yet. Renewals will remain manual.</div>
-<div class="enroll-actions"><a class="enroll-primary" href="gamma-academy.html">Review tracks &amp; syllabus</a><a class="enroll-secondary" href="faq.html">Read enrollment FAQs</a></div>
+<div class="stage-note"><strong>Save your enrollment.</strong> Create a student account or sign in to save this selection to your dashboard. Payment collection will be enabled after provider credentials and server-side verification are configured. No payment is taken yet. Renewals remain manual.</div>
+<div class="enroll-actions"><button class="enroll-primary" id="save-enrollment" type="button">Save enrollment &amp; continue</button><a class="enroll-secondary" href="gamma-academy.html">Review tracks &amp; syllabus</a><a class="enroll-secondary" href="faq.html">Read enrollment FAQs</a></div>
+<p id="save-message" role="status" aria-live="polite" style="text-align:center;color:#fca5a5;font-size:.82rem"></p>
 </div>
 </section>
 </main>
 <footer><div class="footer-brand">Gamma Academy</div><div class="footer-desc">Private online learning. Clear subscription periods. Manual renewals.</div><div class="footer-meta">© <span data-year></span> Gamma Academy. All rights reserved.</div></footer>
+<script src="assets/api.js"></script>
 <script>
 document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
 const prices={video:{1:45,2:85,3:120},automation:{1:110,2:200,3:280},web:{1:150,2:270,3:380}};
@@ -96,5 +98,27 @@ trackSelect.addEventListener("change",updateSummary);
 radios.forEach(r=>r.addEventListener("change",updateSummary));
 [qa,reviews].forEach(input=>input.addEventListener("change",updateSummary));
 updateSummary();
+document.getElementById("save-enrollment").addEventListener("click",async()=>{
+ const button=document.getElementById("save-enrollment"),message=document.getElementById("save-message");
+ const months=Number(radios.find(r=>r.checked).value);
+ const addonIds=[...(qa.checked?["private-qa"]:[]),...(reviews.checked?["weekly-reviews"]:[])];
+ const nextParams=new URLSearchParams({track:trackSelect.value,months:String(months)});
+ addonIds.forEach(id=>nextParams.append("addon",id));
+ button.disabled=true;button.textContent="Saving enrollment…";message.textContent="";
+ try{
+  await GammaAPI.me();
+ }catch(error){
+  const destination="enroll.html?"+nextParams.toString();
+  window.location.href="login.html?next="+encodeURIComponent(destination);
+  return;
+ }
+ try{
+  await GammaAPI.createEnrollment({trackId:trackSelect.value,months,addonIds});
+  window.location.href="student.html";
+ }catch(error){
+  message.textContent=error.message||"Unable to save this enrollment. Please try again.";
+  button.disabled=false;button.textContent="Save enrollment & continue";
+ }
+});
 </script>
 </body></html>
