@@ -19,9 +19,10 @@ Frontend and backend foundation for the Gamma Academy AI learning platform.
 - Existing Cloudflare Worker: `private-class-subscriptions`.
 - Existing D1 database: `private-class-subscriptions-db`.
 - Catalog API exposes the three approved tracks, nine duration prices, and two optional add-ons.
-- Student registration and login API uses PBKDF2 password hashing and server-side sessions.
+- Student registration and login pages use PBKDF2 password hashing and 14-day server-side sessions.
 - Same-origin Vercel `/api/*` rewrite proxies requests to the Cloudflare Worker.
 - Shared frontend API helper: `assets/api.js`.
+- Student dashboard displays enrollment, subscription, and payment records.
 - Database includes student, session, track pricing, add-on, enrollment, payment, subscription, admin, webhook, and Telegram membership structures.
 - Payment processing, admin interface, payment verification, scheduled expiry, and Telegram automation are not yet activated.
 
@@ -31,6 +32,8 @@ Frontend and backend foundation for the Gamma Academy AI learning platform.
 - `POST /api/auth/login`
 - `GET /api/auth/me`
 - `POST /api/auth/logout`
+- `POST /api/enrollments` (creates a draft enrollment using server-side prices)
+- `GET /api/student/overview`
 - `GET /health`
 
 ## Payment and security notes
