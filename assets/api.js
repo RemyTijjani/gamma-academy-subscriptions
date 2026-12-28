@@ -12,7 +12,7 @@
     });
     const payload = await response.json().catch(() => ({ ok: false, error: "The server returned an invalid response." }));
     if (!response.ok || payload.ok === false) {
-      const error = new Error(payload.error || "Request failed.");
+      const error = new Error(payload.stage ? (payload.error || "Request failed.") + " (Stage: " + payload.stage + ")" : (payload.error || "Request failed."));
       error.status = response.status;
       throw error;
     }
