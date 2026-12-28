@@ -27,6 +27,7 @@
     createEnrollment: (data) => request("/enrollments", { method: "POST", body: data }),
     initializePaystackPayment: (data) => request("/payments/paystack/initialize", { method: "POST", body: data }),
     deleteEnrollment: (enrollmentId) => request("/student/enrollments/" + encodeURIComponent(enrollmentId), { method: "DELETE" }),
+    cancelPaystackPayment: (enrollmentId) => request("/payments/paystack/cancel", { method: "POST", body: { enrollmentId } }),
     logout: () => request("/auth/logout", { method: "POST", body: {} })
   });
 })();
